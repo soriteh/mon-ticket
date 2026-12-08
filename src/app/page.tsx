@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   Activity, ArrowDownToLine, ArrowLeftRight, BarChart3, Bell, Boxes,
   ChevronDown, CircleDollarSign, ClipboardList, LayoutDashboard, Menu,
@@ -43,12 +44,11 @@ export default function Home() {
         <div className="px-3 py-6">
           {sidebarOpen && <p className="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[.2em] text-slate-400">Espace de gestion</p>}
           <nav className="space-y-1">
-            {nav.map(({ label, icon: Icon }) => (
-              <button key={label} onClick={() => setActive(label)} title={!sidebarOpen ? label : undefined}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition ${active === label ? "bg-[#0057b9] text-white shadow-lg shadow-blue-950/30" : "text-slate-300 hover:bg-white/10 hover:text-white"}`}>
-                <Icon size={18} />{sidebarOpen && <span>{label}</span>}
-              </button>
-            ))}
+            {nav.map(({ label, icon: Icon }) => {
+              const href = label === "Réceptions" ? "/receptions" : label === "Distributions" ? "/distributions" : null;
+              const className = `flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition ${active === label ? "bg-[#0057b9] text-white shadow-lg shadow-blue-950/30" : "text-slate-300 hover:bg-white/10 hover:text-white"}`;
+              return href ? <Link key={label} href={href} title={!sidebarOpen ? label : undefined} className={className}><Icon size={18}/>{sidebarOpen && <span>{label}</span>}</Link> : <button key={label} onClick={() => setActive(label)} title={!sidebarOpen ? label : undefined} className={className}><Icon size={18}/>{sidebarOpen && <span>{label}</span>}</button>;
+            })}
           </nav>
         </div>
         <div className="mt-auto p-3">
