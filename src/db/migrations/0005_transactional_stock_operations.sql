@@ -110,7 +110,7 @@ $$;
 CREATE OR REPLACE FUNCTION submit_ticket_return(p_return_id uuid)
 RETURNS void
 LANGUAGE plpgsql
-AS $
+AS $$
 DECLARE
   r ticket_returns%ROWTYPE;
 BEGIN
@@ -122,7 +122,7 @@ BEGIN
   END IF;
   UPDATE ticket_returns SET status = 'submitted' WHERE id = r.id;
 END;
-$;
+$$;
 
 CREATE OR REPLACE FUNCTION approve_ticket_return(
   p_return_id uuid,
@@ -219,7 +219,7 @@ BEGIN
   END IF;
   IF TG_OP = 'DELETE' THEN RETURN OLD; ELSE RETURN NEW; END IF;
 END;
-$;
+$$;
 
 DROP TRIGGER IF EXISTS trg_receipt_item_draft ON ticket_receipt_items;
 CREATE TRIGGER trg_receipt_item_draft
@@ -238,7 +238,7 @@ BEGIN
   END IF;
   IF TG_OP = 'DELETE' THEN RETURN OLD; ELSE RETURN NEW; END IF;
 END;
-$;
+$$;
 
 DROP TRIGGER IF EXISTS trg_distribution_item_draft ON distribution_items;
 CREATE TRIGGER trg_distribution_item_draft
@@ -257,7 +257,7 @@ BEGIN
   END IF;
   IF TG_OP = 'DELETE' THEN RETURN OLD; ELSE RETURN NEW; END IF;
 END;
-$;
+$$;
 
 DROP TRIGGER IF EXISTS trg_return_item_draft ON ticket_return_items;
 CREATE TRIGGER trg_return_item_draft
