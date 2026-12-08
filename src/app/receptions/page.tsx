@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import { Plus, Trash2, ClipboardCheck, PackagePlus } from "lucide-react";
 import { OperationShell, PendingConnectionNotice } from "@/components/operation-shell";
 
@@ -53,5 +54,5 @@ export default function ReceptionsPage() {
 }
 
 const input = "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-300 focus:border-[#0057b9] focus:ring-2 focus:ring-blue-100";
-function Field({label,children,className=""}:{label:string;children:React.ReactNode;className?:string}) { return <label className={className+" block text-xs font-semibold text-slate-600"}>{label}{children}</label>; }
+function Field({label,children,className=""}:{label:string;children:ReactNode;className?:string}) { return <label className={className+" block text-xs font-semibold text-slate-600"}>{label}{children}</label>; }
 function Step({n,title,text}:{n:string;title:string;text:string}) { return <li className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[11px] font-bold text-[#0057b9]">{n}</span><div><p className="font-bold text-slate-700">{title}</p><p className="mt-0.5 leading-5 text-slate-500">{text}</p></div></li>; }
