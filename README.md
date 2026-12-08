@@ -6,15 +6,15 @@ Application de gestion commerciale et logistique des tickets WiFi physiques.
 
 Mon-ticket ne crée, ne génère, n'importe et ne stocke aucun code ou identifiant d'accès WiFi. Il gère les stocks de tickets physiques, les attributions, les ventes déclarées, les versements et les commissions.
 
-## Stack initiale
+## Stack
 
 - Next.js App Router + React + TypeScript
 - Tailwind CSS
 - PostgreSQL
-- Drizzle ORM (couche d'accès à préparer)
+- Drizzle ORM (couche d'accès à connecter)
 - Validation des entrées avec Zod
 
-## Règles financières
+## Règles financières confirmées
 
 - Fournisseur-receveur : 50 % des montants réellement encaissés et affectés aux ventes.
 - Vendeur : 5 % du montant des ventes validées.
@@ -31,19 +31,25 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Configurer `DATABASE_URL` avant d'activer les opérations persistantes.
+Configurer `DATABASE_URL` avant d'activer les opérations persistantes. Ne jamais committer de secrets.
 
 ## Base de données
 
-Le schéma de départ se trouve dans `src/db/schema.sql`. Il doit être complété par les procédures transactionnelles, contrôles de stock, règles d'affectation FIFO, autorisations et tests avant utilisation en production.
+- `src/db/schema.sql` : schéma initial.
+- `src/db/migrations/0002_integrity_and_returns.sql` : retours, vue de stock, garde-fous sur les affectations de versements et crédits vendeurs.
+- `src/db/migrations/0003_immutable_stock_ledger.sql` : journal de stock append-only.
 
-## Documentation
+Les migrations sont des fichiers de référence et n'ont pas été exécutées sur une base distante. Avant la production, il reste à finaliser les procédures transactionnelles de réception/distribution/vente, l'affectation FIFO, le calcul idempotent des commissions, les contrepassations, les autorisations/RLS et les tests d'intégration.
+
+## Règles métier
 
 Voir [les règles fonctionnelles](docs/functional-rules.md).
 
 ## Branche de développement
 
 `feature/wifi-physical-distribution`
+
+La branche `main` reste la branche de référence.
 
 ## Devise
 
